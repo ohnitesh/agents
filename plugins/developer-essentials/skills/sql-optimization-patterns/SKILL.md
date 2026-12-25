@@ -181,16 +181,16 @@ REINDEX TABLE users;
 ## Monitoring Queries
 
 ```sql
--- Find slow queries (PostgreSQL)
-SELECT query, calls, total_time, mean_time
+-- Find slow queries (PostgreSQL 13+, pg_stat_statements extension)
+SELECT query, calls, total_exec_time, mean_exec_time
 FROM pg_stat_statements
-ORDER BY mean_time DESC
+ORDER BY mean_exec_time DESC
 LIMIT 10;
 
 -- Find missing indexes (PostgreSQL)
 SELECT
     schemaname,
-    tablename,
+    relname,
     seq_scan,
     seq_tup_read,
     idx_scan,
@@ -203,8 +203,8 @@ LIMIT 10;
 -- Find unused indexes (PostgreSQL)
 SELECT
     schemaname,
-    tablename,
-    indexname,
+    relname,
+    indexrelname,
     idx_scan,
     idx_tup_read,
     idx_tup_fetch
